@@ -35,6 +35,6 @@ class SprintfMarkdownPipe extends SprintfHtmlPipe
             ```
             mark
     ): Stringable {
-        return parent::handle($collectors, $next, $format);
+        return str(\sprintf($format, $next($collectors)));
     }
 }
