@@ -1,0 +1,29 @@
+src/Pipes/SprintfMarkdownPipe.php
+  s_85f14525ce7922::t_1e546dc1d4baaa 20
+vendor-bin/facade-documenter/composer.json
+  s_85f14525ce7922::t_86b575b4f0df3d 5
+  s_85f14525ce7922::t_eba5b1c56015cb 1-3,6-9,16-26
+  s_85f14525ce7922::t_9ab1876edec081 10-15
+  s_85f14525ce7922::t_a8166bace549ae 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8bce2b4304e21b1d951edc507a683dce58596295",
+  "prompts": {},
+  "humans": {
+    "h_f374ed0b3ee0f5": {
+      "author": "guanguans <ityaozm@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_85f14525ce7922": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1798025434306",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}
