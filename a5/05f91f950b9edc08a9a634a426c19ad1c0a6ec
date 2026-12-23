@@ -1,0 +1,19 @@
+src/Pipes/SprintfMarkdownPipe.php
+  s_85f14525ce7922::t_1e546dc1d4baaa 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a505f91f950b9edc08a9a634a426c19ad1c0a6ec",
+  "prompts": {},
+  "sessions": {
+    "s_85f14525ce7922": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1798025434306",
+        "model": "unknown"
+      },
+      "human_author": "guanguans <ityaozm@gmail.com>"
+    }
+  }
+}
