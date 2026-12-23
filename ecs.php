@@ -33,8 +33,7 @@ return ECSConfig::configure()
         ],
     ])
     ->withSets([SetList::GUANGUANS])
-    ->withConfiguredRule(HeaderCommentFixer::class, Utils::configurationOfHeaderCommentFixer(
-        'guanguans/laravel-exception-notify',
-        '2021',
-        __DIR__.'/LICENSE'
-    ));
+    ->withConfiguredRule(
+        HeaderCommentFixer::class,
+        Utils::configurationOfHeaderCommentFixer('guanguans/laravel-exception-notify', '2021', __DIR__.'/LICENSE')
+    );

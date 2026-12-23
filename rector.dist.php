@@ -14,11 +14,8 @@ declare(strict_types=1);
  */
 
 use Ergebnis\Rector\Rules\Expressions\Arrays\SortAssociativeArrayByKeyRector;
-use Guanguans\LaravelExceptionNotify\Template;
 use Guanguans\PhpCsFixerCustomFixers\Support\Utils;
 use Guanguans\RectorRules\Rector\Array_\SortListItemOfSameScalarTypeRector;
-use Guanguans\RectorRules\Rector\File\AddNoinspectionDocblockToFileFirstStmtRector;
-use Guanguans\RectorRules\Rector\Name\RenameToConventionalCaseNameRector;
 use Guanguans\RectorRules\Rector\Param\AddSensitiveParameterAttributeRector;
 use Guanguans\RectorRules\Rector\Scalar\ScalarValueToConstFetchRector;
 use Guanguans\RectorRules\Rector\String_\StringToClassConstantRector;
@@ -27,11 +24,10 @@ use Rector\CodeQuality\Rector\LogicalAnd\LogicalToBooleanRector;
 use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
 use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
 use Rector\Config\RectorConfig;
-use Rector\Naming\Rector\ClassMethod\RenameParamToMatchTypeRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
+use Rector\PostRector\Rector\NameImportingPostRector;
 use Rector\Renaming\Rector\ClassConstFetch\RenameClassConstFetchRector;
 use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
-use Rector\Transform\ValueObject\StringToClassConstant;
 use Rector\ValueObject\PhpVersion;
 use RectorLaravel\Rector\ArrayDimFetch\ArrayToArrGetRector;
 use RectorLaravel\Rector\Class_\DescriptionPropertyToDescriptionAttributeRector;
@@ -48,6 +44,7 @@ use RectorLaravel\Rector\StaticCall\DispatchToHelperFunctionsRector;
 use RectorLaravel\Set\LaravelLevelSetList;
 use RectorPest\Set\PestLevelSetList;
 use RectorPest\Set\PestSetList;
+use Symfony\Component\Console\Command\Command;
 
 error_reporting(\E_ALL & ~\E_DEPRECATED & ~\E_USER_DEPRECATED);
 
@@ -57,6 +54,7 @@ return RectorConfig::configure()
     ->withSkip([
         AddSensitiveParameterAttributeRector::class,
 
+        /** @see SortListItemOfSameScalarTypeRector */
         LogicalToBooleanRector::class,
         NewlineBetweenClassLikeStmtsRector::class,
         PreferPHPUnitThisCallRector::class,
@@ -81,10 +79,13 @@ return RectorConfig::configure()
         RenameClassConstFetchRector::class => [
             __DIR__.'/workbench/config/database.php',
         ],
-        // RenameParamToMatchTypeRector::class => [
-        //     __DIR__.'/tests/Pest.php',
-        // ],
+        __DIR__.'/config/exception-notify.php',
+        NameImportingPostRector::class => [
+            __DIR__.'/config/exception-notify.php',
+        ],
         ScalarValueToConstFetchRector::class => [
+            __DIR__.'/src/Listeners/CollectionSubscriber.php',
+            __DIR__.'/src/Template.php',
             __DIR__.'/workbench/config/database.php',
         ],
         SortAssociativeArrayByKeyRector::class => [
@@ -134,36 +135,20 @@ return RectorConfig::configure()
         phpunitMockToStub: true,
     )
     ->withSets([
-        LaravelLevelSetList::UP_TO_LARAVEL_110,
+        // LaravelLevelSetList::UP_TO_LARAVEL_110,
         PestLevelSetList::UP_TO_PEST_30,
         PestSetList::PEST_CODE_QUALITY,
-        SetList::ALL,
+        // SetList::ALL,
     ])
     ->withRules([])
-    ->withConfiguredRule(AddNoinspectionDocblockToFileFirstStmtRector::class, [
-        '*/tests/*' => [
-            'AnonymousFunctionStaticInspection',
-            'NullPointerExceptionInspection',
-            'PhpFieldAssignmentTypeMismatchInspection',
-            'PhpPossiblePolymorphicInvocationInspection',
-            'PhpUndefinedClassInspection',
-            'PhpUnhandledExceptionInspection',
-            'PhpVoidFunctionResultUsedInspection',
-            // 'SqlResolve',
-            'StaticClosureCanBeUsedInspection',
-        ],
-    ])
-    ->withConfiguredRule(RenameToConventionalCaseNameRector::class, ['MIT', 'PDO', 'afterEach', 'beforeEach'])
     ->withConfiguredRule(RenameFunctionRector::class, array_reduce(
         ['env_explode', 'make', 'rescue'],
         static fn (array $carry, string $func): array => $carry + [$func => "Guanguans\\LaravelExceptionNotify\\Support\\$func"],
         []
     ))
-    ->withConfiguredRule(StringToClassConstantRector::class, array_map(
-        static fn (
-            string $value,
-            string $name
-        ): StringToClassConstant => new StringToClassConstant($value, Template::class, $name),
-        $constants = (new ReflectionClass(Template::class))->getConstants(ReflectionClassConstant::IS_PUBLIC),
-        array_keys($constants),
-    ));
+    ->withConfiguredRule(
+        ScalarValueToConstFetchRector::class,
+        Guanguans\RectorRules\Support\Utils::configurationOfScalarValueToConstFetchRector(null, [
+            Command::class,
+        ])
+    );

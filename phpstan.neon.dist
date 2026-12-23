@@ -192,6 +192,7 @@ parameters:
 
         - identifier: ergebnis.final
         - identifier: ergebnis.finalInAbstractClass
+        - identifier: ergebnis.noAssignByReference
         - identifier: ergebnis.noConstructorParameterWithDefaultValue
         - identifier: ergebnis.noExtends
         - identifier: ergebnis.noIsset
@@ -200,6 +201,7 @@ parameters:
         - identifier: ergebnis.noParameterWithContainerTypeDeclaration
         - identifier: ergebnis.noParameterWithNullableTypeDeclaration
         - identifier: ergebnis.noParameterWithNullDefaultValue
+        - identifier: ergebnis.noTernary
         - identifier: larastanStrictRules.noFacadeRule
         - identifier: larastanStrictRules.noGlobalLaravelFunction
         - identifier: shipmonk.binaryOperationWithNull
