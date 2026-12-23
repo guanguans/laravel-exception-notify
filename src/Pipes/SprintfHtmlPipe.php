@@ -31,7 +31,6 @@ class SprintfHtmlPipe
         \Closure $next,
         string $format = '<pre style="overflow: auto;">%s</pre>'
     ): Stringable {
-        // The content carries request data and exception messages: escape it, it is rendered as HTML.
         return str(\sprintf($format, e((string) $next($collectors))));
     }
 }

@@ -17,7 +17,7 @@ use Guanguans\LaravelExceptionNotify\Support\Traits\WithPipeArgs;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Stringable;
 
-class SprintfMarkdownPipe extends SprintfHtmlPipe
+class SprintfMarkdownPipe
 {
     use WithPipeArgs;
 
