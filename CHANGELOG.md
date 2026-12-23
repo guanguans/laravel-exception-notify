@@ -8,6 +8,15 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 
+<a name="7.1.3"></a>
+## [7.1.3] - 2026-12-23
+### 🐞 Bug Fixes
+- **pipes:** Escape HTML content in SprintfHtmlPipe ([be21c57](https://github.com/guanguans/laravel-exception-notify/commit/be21c57))
+
+### 💅 Code Refactorings
+- **pipes:** decouple SprintfMarkdownPipe from SprintfHtmlPipe ([8bce2b4](https://github.com/guanguans/laravel-exception-notify/commit/8bce2b4))
+
+
 <a name="7.1.2"></a>
 ## [7.1.2] - 2026-11-10
 ### 💅 Code Refactorings
@@ -1493,7 +1502,8 @@ All notable changes to this project will be documented in this file.
 - Merge pull request [#1](https://github.com/guanguans/laravel-exception-notify/issues/1) from guanguans/imgbot
 
 
-[Unreleased]: https://github.com/guanguans/laravel-exception-notify/compare/7.1.2...HEAD
+[Unreleased]: https://github.com/guanguans/laravel-exception-notify/compare/7.1.3...HEAD
+[7.1.3]: https://github.com/guanguans/laravel-exception-notify/compare/7.1.2...7.1.3
 [7.1.2]: https://github.com/guanguans/laravel-exception-notify/compare/7.1.1...7.1.2
 [7.1.1]: https://github.com/guanguans/laravel-exception-notify/compare/7.1.0...7.1.1
 [7.1.0]: https://github.com/guanguans/laravel-exception-notify/compare/7.0.7...7.1.0
